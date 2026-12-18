@@ -227,12 +227,11 @@ html.intro-on:not(.intro-out) .rise { opacity: 0; transform: translateY(34px); t
   min-height: clamp(600px, 86vh, 900px);
   display: flex; align-items: center;
   padding-block: calc(var(--nav-h) + 40px) 96px;
-  /* the hero runs wider than the rest of the page: its text and signature sit at the nav's own gutters */
-  --hero-w: 1800px;
-  --hero-pad: max(var(--gutter), (100% - var(--hero-w)) / 2);
+  /* the hero runs edge to edge at any width: its text and signature sit at the nav's own gutters */
+  --hero-col: max(640px, 34vw);
 }
-.hero__inner { position: relative; z-index: 2; display: grid; gap: 26px; justify-items: start; width: min(var(--hero-w), 100% - 2 * var(--gutter)); }
-.hero__inner > * { max-width: min(100%, 640px); }
+.hero__inner { position: relative; z-index: 2; display: grid; gap: 26px; justify-items: start; width: calc(100% - 2 * var(--gutter)); }
+.hero__inner > * { max-width: min(100%, var(--hero-col)); }
 .hero__title { font-size: var(--fs-hero); font-weight: 900; max-width: 9.5em; }
 :root[lang="en"] .hero__title { max-width: 8.5em; }
 .hero__sub { font-size: clamp(1.02rem, 1.35vw, 1.2rem); font-weight: 300; color: rgba(251, 250, 245, .82); max-width: 34em; }
@@ -249,7 +248,8 @@ html.intro-on:not(.intro-out) .rise { opacity: 0; transform: translateY(34px); t
 /* the wall of work */
 .wall {
   --mx: 50%; --my: 42%;
-  position: absolute; inset-block: 0; inset-inline-end: 0; width: 62%; z-index: 0; overflow: hidden;
+  /* reaches the text column, however wide the screen */
+  position: absolute; inset-block: 0; inset-inline-end: 0; width: max(62%, 100% - var(--gutter) - var(--hero-col)); z-index: 0; overflow: hidden;
   -webkit-mask-image: linear-gradient(to left, #000 52%, transparent 96%);
           mask-image: linear-gradient(to left, #000 52%, transparent 96%);
 }
@@ -283,12 +283,17 @@ html.intro-on:not(.intro-out) .rise { opacity: 0; transform: translateY(34px); t
 /* the signature over the wall */
 .hero__sigwrap {
   position: absolute; z-index: 3; pointer-events: none;
-  inset-inline-end: var(--hero-pad); inset-block-start: 50%; translate: 0 -46%;
-  /* as large as the room beside the headline column allows */
-  width: min(880px, 100% - 2 * var(--hero-pad) - min((100% - 2 * var(--hero-pad)) * .5, 640px) - 24px);
+  inset-inline-end: var(--gutter); inset-block-start: 50%; translate: 0 -46%;
+  /* as large as the room beside the headline column allows; grows with very wide screens */
+  width: min(max(880px, 46vw), 100% - 2 * var(--gutter) - min((100% - 2 * var(--gutter)) * .5, var(--hero-col)) - 24px);
 }
 /* keep the headline column clear of the signature */
-@media (min-width: 821px) { .hero__inner > *, :root[lang="en"] .hero__inner > .hero__title { max-width: min(50%, 640px); } }
+@media (min-width: 821px) { .hero__inner > *, :root[lang="en"] .hero__inner > .hero__title { max-width: min(50%, var(--hero-col)); } }
+/* beyond a 1920 screen the headline and its text scale with the width instead of stopping */
+@media (min-width: 1921px) {
+  .hero { --fs-hero: 5.1vw; }
+  .hero__sub { font-size: 1vw; }
+}
 .hero__sig { position: relative; aspect-ratio: 1275 / 641.5; }
 .hero__sig-float {
   position: relative; width: 100%; height: 100%;
