@@ -1,6 +1,6 @@
 /* Content for the data-driven sections. Every text is a pair: [Arabic, English]. */
 
-const SERVICES = [
+export const SERVICES = [
   {
     id: 'branding', img: 'svc-brand.jpg',
     name: ['الهوية والعلامة التجارية', 'Branding'],
@@ -148,7 +148,7 @@ const SERVICES = [
   }
 ];
 
-const LABELS = {
+export const LABELS = {
   offer: ['ما نقدّمه', 'What we deliver'],
   gain: ['ما تكسبه', 'What you gain'],
   steps: ['كيف نعمل', 'How we work'],
@@ -159,7 +159,7 @@ const LABELS = {
 
 const BRANDING = ['هوية بصرية', 'Branding'];
 const SOCIAL = ['سوشال ميديا', 'Social media'];
-const WORK = [
+export const WORK = [
   {
     img: 'pf-alto.jpg', cat: BRANDING,
     name: ['مطعم ألتو', 'Alto Restaurant'],
@@ -199,7 +199,7 @@ const WORK = [
 ];
 
 /* Quotes are shortened from the originals, never reworded. */
-const VOICES = [
+export const VOICES = [
   {
     img: 't-diyanah.jpg',
     name: ['د. ديانا بني هاني', 'Dr. Diyanah Bani Hani'],
@@ -223,4 +223,4 @@ const VOICES = [
   }
 ];
 
-const CLIENT_LOGOS = 24;
+export const CLIENT_LOGOS = 24;

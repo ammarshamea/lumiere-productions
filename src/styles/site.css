@@ -37,6 +37,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 html.intro-on { overflow: hidden; }
+#root { display: contents; }
 body {
   margin: 0;
   background: var(--ink);
@@ -146,7 +147,7 @@ html.intro-on .intro .pen--body { animation: lm-write 2.35s cubic-bezier(.42, .0
 html.intro-on .intro .pen--dot { animation: lm-write .16s ease-out 3.9s forwards; }
 html.intro-on .intro .pen--acc { animation: lm-write .24s ease-out 4.12s forwards; }
 
-/* 2. the nib: a point of light that rides the tip of the stroke (placed by site.js) */
+/* 2. the nib: a point of light that rides the tip of the stroke (placed by Intro.jsx) */
 .intro__nib { opacity: 0; transition: opacity .25s; pointer-events: none; }
 .intro__nib.is-on { opacity: 1; }
 .intro__nib-halo { fill: url(#nibGlow); }
@@ -195,6 +196,11 @@ html.intro-on:not(.intro-out) .rise { opacity: 0; transform: translateY(34px); t
 .nav__logo { display: block; height: 80px; aspect-ratio: 1275 / 641.5; color: var(--white); flex: none; transition: height .35s, color .25s; }
 .nav.is-stuck .nav__logo { height: 58px; }
 .nav__logo:hover { color: var(--light); }
+/* at the top of the page the hero signature is the logo; the nav one fades in once the page has moved */
+@media (min-width: 821px) {
+  .nav__logo { transition: height .35s, color .25s, opacity .4s; }
+  .nav:not(.is-stuck) .nav__logo { opacity: 0; pointer-events: none; }
+}
 .nav__logo svg { width: 100%; height: 100%; fill: currentColor; }
 .nav__links { display: flex; gap: clamp(16px, 2.4vw, 38px); }
 .nav__links a {
@@ -285,19 +291,11 @@ html.intro-on:not(.intro-out) .rise { opacity: 0; transform: translateY(34px); t
   animation: sig-float 7s ease-in-out infinite;
 }
 @keyframes sig-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
-/* On wide screens the signature is the logo at the top of the page; when the page leaves its top it flies
-   to the nav logo's place and the nav logo takes over (site.js). This is the copy that makes the trip:
-   it sits above the nav, which the hero itself cannot. */
-.sigdock {
-  position: fixed; z-index: 60; left: 0; top: 0; display: none; pointer-events: none; overflow: visible;
-  aspect-ratio: 1275 / 641.5; fill: var(--white); transform-origin: 0 0; will-change: transform, opacity;
-}
-.sigdock.is-on { display: block; }
 .fx { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 26px rgba(0, 0, 0, .6)); }
 .sig__ink { fill: var(--white); }
 
 /* A beam searches the dark and finds the unlit tubes, the mark stamps down on them, and the neon catches.
-   The loop runs while site.js keeps is-live on #heroSig. */
+   The loop runs while HeroSignature keeps is-live on #heroSig. */
 .cmb__ring { position: absolute; left: 50%; top: 50%; width: 46%; aspect-ratio: 1; translate: -50% -50%; border: 2px solid var(--light); border-radius: 50%; opacity: 0; }
 .cmb__ring--b { border-color: var(--white); }
 .cmb__stage, .cmb__neon, .cmb__mark { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -313,12 +311,9 @@ html.intro-on:not(.intro-out) .rise { opacity: 0; transform: translateY(34px); t
 .hero__sig.is-live .cmb__ring { animation: cmb-ring 12s cubic-bezier(.1, .6, .3, 1) infinite; }
 .hero__sig.is-live .fx--combo { animation: cmb-shake 12s linear infinite; }
 .hero__sig.is-live .cmb__glow { animation: cmb-neon 12s step-end infinite; }
-/* --cmb-t lets site.js start the loop part-way in, with the mark already lit */
-.hero__sig.is-live .cmb__beam, .hero__sig.is-live .cmb__halo, .hero__sig.is-live .cmb__mark,
-.hero__sig.is-live .cmb__ring, .hero__sig.is-live .fx--combo, .hero__sig.is-live .cmb__glow { animation-delay: var(--cmb-t, 0s); }
-.hero__sig.is-live .cmb__ring--b { animation-delay: calc(var(--cmb-t, 0s) + .14s); }
-.hero__sig.is-live .cmb__glow--2 { animation-delay: calc(var(--cmb-t, 0s) + .22s); }
-.hero__sig.is-live .cmb__glow--3 { animation-delay: calc(var(--cmb-t, 0s) + .44s); }
+.hero__sig.is-live .cmb__ring--b { animation-delay: .14s; }
+.hero__sig.is-live .cmb__glow--2 { animation-delay: .22s; }
+.hero__sig.is-live .cmb__glow--3 { animation-delay: .44s; }
 @keyframes cmb-beam {
   0% { transform: translate(-320px, 330px) scale(1); }
   6% { transform: translate(190px, 400px) scale(1); }
@@ -537,7 +532,7 @@ html.intro-on:not(.intro-out) .rise { opacity: 0; transform: translateY(34px); t
   padding-inline: var(--gutter); padding-block-end: 18px;
   scrollbar-width: thin; scrollbar-color: rgba(251, 250, 245, .3) transparent;
 }
-/* with a mouse the row is dragged sideways (site.js); snapping is off while the hand is on it */
+/* with a mouse the row is dragged sideways (Work.jsx); snapping is off while the hand is on it */
 @media (hover: hover) and (pointer: fine) { .gal { cursor: grab; } }
 .gal.is-free { scroll-snap-type: none; }
 .gal.is-drag { cursor: grabbing; user-select: none; -webkit-user-select: none; }
